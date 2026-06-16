@@ -31,7 +31,9 @@
     text-transform:uppercase; margin:22px 0 10px;}
   .track{margin-bottom:12px;}
   iframe{border:0; border-radius:12px; width:100%; display:block;}
-  .survey{display:block; text-align:center; margin-top:26px; padding:15px;
+  .survey-note{margin-top:34px; padding-top:22px; border-top:1px solid var(--line);
+    text-align:center; color:var(--dim); font-size:13px; line-height:1.75;}
+  .survey{display:block; text-align:center; margin-top:12px; padding:15px;
     background:var(--fg); color:var(--bg); font-weight:700; font-size:14px; border-radius:12px;
     text-decoration:none; letter-spacing:.02em;}
   .empty{padding:48px 8px; text-align:center; color:var(--dim); line-height:1.8;}
@@ -89,7 +91,7 @@
 
   var head = document.createElement("div");
   head.className = "hint";
-  head.innerHTML = '<span>♪</span><span><b>'+ids.length+' 曲</b>のリストです。各曲の再生ボタンで試聴、タイトルをタップすると Spotify アプリで開けます。Spotify にログインしていれば ♥ でライブラリに保存できます。</span>';
+  head.innerHTML = '<span>♪</span><span><b>'+ids.length+' 曲</b>のリストです。各曲の再生ボタンで試聴、タイトルをタップすると Spotify アプリで開きます。Spotify にログインしていれば ♥ でライブラリに保存できます。</span>';
   content.appendChild(head);
 
   var label = document.createElement("div");
@@ -110,12 +112,16 @@
   });
 
   if (data.survey){
+    var note = document.createElement("div");
+    note.className = "survey-note";
+    note.textContent = "聴いてみたら、ぜひ感想を聞かせてください。";
+    content.appendChild(note);
     var a = document.createElement("a");
     a.className = "survey";
     a.href = decodeURIComponent(data.survey);
     a.target = "_blank";
     a.rel = "noopener";
-    a.textContent = "30秒アンケートに答える →";
+    a.textContent = "アンケートに答える（約2分）→";
     content.appendChild(a);
   }
 })();
