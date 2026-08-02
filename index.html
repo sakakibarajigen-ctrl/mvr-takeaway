@@ -36,6 +36,10 @@
   .survey{display:block; text-align:center; margin-top:12px; padding:15px;
     background:var(--fg); color:var(--bg); font-weight:700; font-size:14px; border-radius:12px;
     text-decoration:none; letter-spacing:.02em;}
+  /* アンケートを曲より上に置く。ヘッダーの直下に来るので、.survey-note が持つ
+     上向きの区切り線と余白は打ち消す(線が2本続いて見えるため) */
+  .survey-top{margin-bottom:22px;}
+  .survey-top .survey-note{margin-top:18px; padding-top:0; border-top:0;}
   .empty{padding:48px 8px; text-align:center; color:var(--dim); line-height:1.8;}
   footer{margin-top:34px; padding-top:16px; border-top:1px solid var(--line);
     display:flex; justify-content:space-between; align-items:flex-end;}
@@ -89,6 +93,25 @@
     return;
   }
 
+  // アンケートは曲より先に出す。下端に置くと、曲を聴き始めた時点で画面外になり気づかれないため。
+  // 文言は聴取の前後どちらでも通るようにしてある(以前は「聴いてみたら」で時系列を前提にしていた)。
+  if (data.survey){
+    var top = document.createElement("div");
+    top.className = "survey-top";
+    var topNote = document.createElement("div");
+    topNote.className = "survey-note";
+    topNote.textContent = "今日の体験について、ぜひ感想を聞かせてください。";
+    top.appendChild(topNote);
+    var topLink = document.createElement("a");
+    topLink.className = "survey";
+    topLink.href = decodeURIComponent(data.survey);
+    topLink.target = "_blank";
+    topLink.rel = "noopener";
+    topLink.textContent = "アンケートに答える（約2分）→";
+    top.appendChild(topLink);
+    content.appendChild(top);
+  }
+
   var head = document.createElement("div");
   head.className = "hint";
   head.innerHTML = '<span>♪</span><span><b>'+ids.length+' 曲</b>のリストです。各曲の再生ボタンで試聴、タイトルをタップすると Spotify アプリで開きます。Spotify にログインしていれば ♥ でライブラリに保存できます。</span>';
@@ -111,19 +134,6 @@
     content.appendChild(wrap);
   });
 
-  if (data.survey){
-    var note = document.createElement("div");
-    note.className = "survey-note";
-    note.textContent = "聴いてみたら、ぜひ感想を聞かせてください。";
-    content.appendChild(note);
-    var a = document.createElement("a");
-    a.className = "survey";
-    a.href = decodeURIComponent(data.survey);
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.textContent = "アンケートに答える（約2分）→";
-    content.appendChild(a);
-  }
 })();
 </script>
 </body>
